@@ -26,24 +26,44 @@ Modular indie platform:
 | **★ Product** | **[VRAXTAL VAULT](https://github.com/fahnovinz/vraxtal-vault)** — encrypted personal vault (docs, photos, video) |
 | **Tools** | `inz products` · `stats` · `health` · `badges` — GitHub portfolio & OSS hygiene |
 
+Zero runtime dependencies, Node 18+:
+
 ```bash
 git clone https://github.com/fahnovinz/inz-ecosystem.git
+cd inz-ecosystem
+
 node bin/inz.js products
-node bin/inz.js health fahnovinz/vraxtal-vault
+node bin/inz.js health fahnovinz/vraxtal-vault fahnovinz/inz-ecosystem
+```
+
+`inz health` scores a repo out of 100 and tells you what to fix, not just what's missing:
+
+```text
+  Score   85/100 (Good)
+
+  Next steps
+  → Add 3–8 topics in repo settings to make the project discoverable. (+10)
 ```
 
 ### [VRAXTAL VAULT](https://github.com/fahnovinz/vraxtal-vault)
 
-Flagship product — self-hosted, AES-256-GCM at rest, localhost-only app, Cloudflare Tunnel ready. MIT. Production-shaped (deploy, backup, SECURITY.md, tests).
+Flagship product — self-hosted, AES-256-GCM at rest, scrypt-wrapped data key,
+loopback-only app, Cloudflare Tunnel ready. MIT. Production-shaped: deploy
+scripts, systemd units, backups, SECURITY.md, CI, tests.
 
 ```bash
 git clone https://github.com/fahnovinz/vraxtal-vault.git
-cd vraxtal-vault && npm test
+cd vraxtal-vault
+npm ci
+npm run init:secrets    # local master password + wrapped data key
+npm start               # → http://127.0.0.1:3002
 ```
 
-**Stack:** JavaScript · Node.js · Express · PowerShell · systemd · Cloudflare Tunnel
+**Stack:** JavaScript · Node.js · Express · SQLite · PowerShell · systemd · Cloudflare Tunnel
 
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=fahnovinz&show_icons=true&theme=default&hide_border=true&count_private=false)
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=fahnovinz&show_icons=true&theme=default&hide_border=true&count_private=false" alt="GitHub stats for fahnovinz" />
+</p>
 
 <p align="center">
   <a href="https://github.com/fahnovinz/inz-ecosystem">inz-ecosystem</a>
